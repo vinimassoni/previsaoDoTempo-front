@@ -1,0 +1,12 @@
+<span class="icone-clima icone-clima--{{ tamanho }}" [attr.aria-label]="descricao" role="img">
+  @if (!imagemFalhou) {
+    <img
+      [src]="urlIcone"
+      [alt]="descricao"
+      (error)="onErro()"
+      loading="lazy"
+    />
+  } @else {
+    <span class="icone-clima__emoji">{{ emojiFallback }}</span>
+  }
+</span>

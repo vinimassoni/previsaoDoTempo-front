@@ -1,0 +1,37 @@
+<section class="auth">
+  <div class="auth__card">
+    <p class="busca__eyebrow">Acesso</p>
+    <h1>Entrar</h1>
+    <p class="auth__subtitulo">Entre para salvar e gerenciar suas cidades favoritas.</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="entrar()" class="auth__form">
+      <label>
+        E-mail
+        <input type="email" formControlName="email" autocomplete="email" />
+        @if (formulario.get('email')?.invalid && formulario.get('email')?.touched) {
+          <span class="auth__erro-campo">Digite um e-mail válido.</span>
+        }
+      </label>
+
+      <label>
+        Senha
+        <input type="password" formControlName="senha" autocomplete="current-password" />
+        @if (formulario.get('senha')?.invalid && formulario.get('senha')?.touched) {
+          <span class="auth__erro-campo">A senha deve ter ao menos 6 caracteres.</span>
+        }
+      </label>
+
+      @if (erro) {
+        <p class="auth__erro" role="alert">{{ erro }}</p>
+      }
+
+      <button type="submit" [disabled]="carregando">
+        {{ carregando ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="auth__rodape">
+      Ainda não tem conta? <a routerLink="/registro">Criar conta</a>
+    </p>
+  </div>
+</section>

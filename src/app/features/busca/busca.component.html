@@ -1,0 +1,115 @@
+<section class="busca">
+  <div class="container">
+    <header class="busca__intro">
+      <p class="busca__eyebrow">Previsão do dia</p>
+      <h1>Como está o céu por aí?</h1>
+      <p class="busca__subtitulo">
+        Digite o nome de uma cidade para ver a previsão de agora e dos próximos 5 dias.
+      </p>
+    </header>
+
+    <form class="busca__form" (ngSubmit)="buscar()">
+      <input
+        type="text"
+        [formControl]="campoCidade"
+        placeholder="Ex: São José do Rio Preto"
+        aria-label="Nome da cidade"
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="carregando" (click)="buscar()">
+        {{ carregando ? 'Buscando…' : 'Buscar' }}
+      </button>
+    </form>
+
+    @if (campoCidade.invalid && campoCidade.touched) {
+      <p class="busca__erro-campo">Digite ao menos 2 letras do nome da cidade.</p>
+    }
+
+    @if (erro) {
+      <div class="busca__erro" role="alert">
+        {{ erro }}
+      </div>
+    }
+
+    @if (carregando && !previsaoAtual) {
+      <div class="busca__carregando">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Consultando o céu de {{ campoCidade.value }}…</p>
+      </div>
+    }
+
+    @if (previsaoAtual) {
+      <article class="resultado-atual">
+        <div class="resultado-atual__topo">
+          <div>
+            <h2>{{ previsaoAtual.cidade }}, {{ previsaoAtual.pais }}</h2>
+            <p class="resultado-atual__descricao">{{ previsaoAtual.descricao }}</p>
+          </div>
+
+          <button
+            type="button"
+            class="botao-favorito"
+            [class.botao-favorito--ativo]="cidadeEhFavorita"
+            (click)="alternarFavorito()"
+            [attr.aria-pressed]="cidadeEhFavorita"
+            [title]="cidadeEhFavorita ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
+          >
+            <span aria-hidden="true">{{ cidadeEhFavorita ? '★' : '☆' }}</span>
+            {{ cidadeEhFavorita ? 'Favorita' : 'Favoritar' }}
+          </button>
+        </div>
+
+        <div class="resultado-atual__corpo">
+          <app-icone-clima
+            [codigo]="previsaoAtual.icone"
+            [descricao]="previsaoAtual.descricao"
+            tamanho="grande"
+          ></app-icone-clima>
+
+          <p class="resultado-atual__temperatura">
+            {{ previsaoAtual.temperatura | number: '1.0-0' }}°
+          </p>
+
+          <dl class="resultado-atual__detalhes">
+            <div>
+              <dt>Máxima</dt>
+              <dd>{{ previsaoAtual.temperaturaMax | number: '1.0-0' }}°</dd>
+            </div>
+            <div>
+              <dt>Mínima</dt>
+              <dd>{{ previsaoAtual.temperaturaMin | number: '1.0-0' }}°</dd>
+            </div>
+            <div>
+              <dt>Umidade</dt>
+              <dd>{{ previsaoAtual.umidade | number: '1.0-0' }}%</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      @if (previsao5Dias && previsao5Dias.previsoes.length) {
+        <section class="proximos-dias">
+          <h3>Próximos dias</h3>
+          <div class="proximos-dias__grade">
+            @for (dia of previsao5Dias.previsoes; track dia.data) {
+              <app-card-previsao
+                [data]="dia.data"
+                [icone]="dia.icone"
+                [descricao]="dia.descricao"
+                [temperaturaMax]="dia.temperaturaMax"
+                [temperaturaMin]="dia.temperaturaMin"
+              ></app-card-previsao>
+            }
+          </div>
+        </section>
+      }
+    }
+
+    @if (!carregando && !previsaoAtual && !erro) {
+      <div class="busca__vazio">
+        <span aria-hidden="true">🔭</span>
+        <p>Busque uma cidade para começar.</p>
+      </div>
+    }
+  </div>
+</section>

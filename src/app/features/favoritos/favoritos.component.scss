@@ -1,0 +1,178 @@
+.favoritos {
+  flex: 1;
+  padding: var(--espaco-7) 0;
+}
+
+.favoritos__intro {
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto var(--espaco-6);
+
+  h1 {
+    font-size: clamp(26px, 4vw, 34px);
+    margin: var(--espaco-2) 0 var(--espaco-2);
+  }
+}
+
+.favoritos__subtitulo {
+  color: var(--cor-noite-suave);
+  font-size: 15px;
+}
+
+.favoritos__carregando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-6);
+  color: var(--cor-noite-suave);
+}
+
+.favoritos__vazio {
+  text-align: center;
+  margin-top: var(--espaco-6);
+  color: var(--cor-noite-suave);
+
+  span {
+    font-size: 40px;
+    display: block;
+    margin-bottom: var(--espaco-2);
+  }
+
+  p {
+    margin-bottom: var(--espaco-3);
+  }
+}
+
+.favoritos__vazio-link {
+  display: inline-block;
+  background: var(--cor-noite);
+  color: var(--cor-papel);
+  text-decoration: none;
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 180ms ease;
+
+  &:hover {
+    background: var(--cor-coral-escuro);
+  }
+}
+
+.favoritos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.favorito-card {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  background: white;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-3) var(--espaco-4);
+  transition: all 220ms ease;
+
+  &--destaque {
+    border-color: var(--cor-sol);
+    background: linear-gradient(135deg, rgba(255, 214, 107, 0.16), white 60%);
+    box-shadow: var(--sombra-forte);
+    transform: scale(1.03);
+    order: -1;
+  }
+}
+
+.favorito-card__estrela {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--cor-sol);
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  transition: transform var(--transicao);
+
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+.favorito-card__info {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    font-size: 17px;
+  }
+}
+
+.favorito-card__pais {
+  font-size: 12px;
+  color: var(--cor-noite-suave);
+  opacity: 0.65;
+  margin-bottom: var(--espaco-1);
+}
+
+.favorito-card__status {
+  font-size: 13px;
+  color: var(--cor-noite-suave);
+  opacity: 0.6;
+
+  &--erro {
+    color: var(--cor-erro);
+    opacity: 0.8;
+  }
+}
+
+.favorito-card__clima {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.favorito-card__temperatura {
+  font-family: var(--fonte-dado);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cor-noite);
+}
+
+.favorito-card__descricao {
+  font-size: 13px;
+  color: var(--cor-noite-suave);
+  text-transform: capitalize;
+}
+
+.favorito-card__remover {
+  background: transparent;
+  border: none;
+  color: var(--cor-noite-suave);
+  opacity: 0.4;
+  font-size: 15px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all var(--transicao);
+
+  &:hover {
+    opacity: 1;
+    background: rgba(214, 85, 63, 0.1);
+    color: var(--cor-erro);
+  }
+}
+
+@media (max-width: 480px) {
+  .favorito-card {
+    flex-wrap: wrap;
+  }
+
+  .favorito-card__clima {
+    flex-wrap: wrap;
+  }
+}

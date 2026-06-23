@@ -1,0 +1,42 @@
+<header class="cabecalho">
+  <div class="container cabecalho__linha">
+    <a routerLink="/" class="cabecalho__marca" (click)="fecharMenu()">
+      <img class="cabecalho__marca-icone" src="assets/img/logo.png" alt="icone"/>
+      <span class="cabecalho__marca-texto">
+        Previsão do Tempo
+      </span>
+    </a>
+
+    <button
+      class="cabecalho__toggle"
+      type="button"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAberto"
+      aria-label="Abrir menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="cabecalho__nav" [class.cabecalho__nav--aberto]="menuAberto">
+      <a
+        routerLink="/"
+        routerLinkActive="ativo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="fecharMenu()"
+        >Buscar</a
+      >
+      <a routerLink="/favoritos" routerLinkActive="ativo" (click)="fecharMenu()"
+        >Favoritos</a
+      >
+
+      @if (usuario$ | async; as usuario) {
+        <span class="cabecalho__usuario">Olá, {{ usuario.nome.split(' ')[0] }}</span>
+        <button class="cabecalho__sair" type="button" (click)="sair()">Sair</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="ativo" (click)="fecharMenu()" class="cabecalho__entrar"
+          >Entrar</a
+        >
+      }
+    </nav>
+  </div>
+</header>

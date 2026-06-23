@@ -1,0 +1,79 @@
+.card-previsao {
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-4) var(--espaco-3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-1);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+  }
+
+  &--hoje {
+    background: var(--cor-noite);
+    border-color: var(--cor-noite);
+
+    .card-previsao__dia,
+    .card-previsao__data,
+    .card-previsao__descricao {
+      color: var(--cor-papel);
+    }
+
+    .card-previsao__max {
+      color: var(--cor-sol);
+    }
+
+    .card-previsao__min {
+      color: rgba(247, 243, 232, 0.6);
+    }
+  }
+}
+
+.card-previsao__dia {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.card-previsao__data {
+  font-size: 12px;
+  color: var(--cor-noite-suave);
+  opacity: 0.7;
+  margin-bottom: var(--espaco-2);
+}
+
+.card-previsao__descricao {
+  font-size: 13px;
+  text-transform: capitalize;
+  color: var(--cor-noite-suave);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.card-previsao__temperaturas {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: baseline;
+  font-family: var(--fonte-dado);
+  margin-top: var(--espaco-1);
+}
+
+.card-previsao__max {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--cor-coral-escuro);
+}
+
+.card-previsao__min {
+  font-size: 15px;
+  color: var(--cor-noite-suave);
+  opacity: 0.6;
+}

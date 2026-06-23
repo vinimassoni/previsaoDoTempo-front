@@ -1,0 +1,112 @@
+.auth {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-6) var(--espaco-4);
+}
+
+.auth__card {
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-6);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: var(--espaco-2);
+  }
+}
+
+.auth__subtitulo {
+  color: var(--cor-noite-suave);
+  font-size: 14px;
+  margin-bottom: var(--espaco-5);
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  text-align: left;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cor-noite-suave);
+  }
+
+  input {
+    padding: 11px var(--espaco-3);
+    border: 1.5px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cor-noite);
+    transition: border-color var(--transicao);
+
+    &:focus {
+      border-color: var(--cor-coral);
+    }
+  }
+
+  button {
+    margin-top: var(--espaco-2);
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cor-noite);
+    color: var(--cor-papel);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background var(--transicao), opacity var(--transicao);
+
+    &:hover:not(:disabled) {
+      background: var(--cor-coral-escuro);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.auth__erro-campo {
+  color: var(--cor-erro);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.auth__erro {
+  background: rgba(214, 85, 63, 0.08);
+  border: 1px solid rgba(214, 85, 63, 0.25);
+  color: var(--cor-erro);
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  font-size: 13px;
+  margin: 0;
+}
+
+.auth__rodape {
+  margin-top: var(--espaco-5);
+  font-size: 14px;
+  color: var(--cor-noite-suave);
+
+  a {
+    color: var(--cor-coral-escuro);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

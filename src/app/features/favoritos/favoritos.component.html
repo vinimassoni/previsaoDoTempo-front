@@ -1,0 +1,78 @@
+<section class="favoritos">
+  <div class="container">
+    <header class="favoritos__intro">
+      <p class="busca__eyebrow">Minhas cidades</p>
+      <h1>Favoritos</h1>
+      <p class="favoritos__subtitulo">
+        Toque na estrela de uma cidade para destacá-la no topo da lista.
+      </p>
+    </header>
+
+    @if (carregando) {
+      <div class="favoritos__carregando">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Carregando suas cidades favoritas…</p>
+      </div>
+    } @else if (!favoritos.length) {
+      <div class="favoritos__vazio">
+        <span aria-hidden="true">🌙</span>
+        <p>Você ainda não tem cidades favoritas.</p>
+        <a routerLink="/" class="favoritos__vazio-link">Buscar uma cidade</a>
+      </div>
+    } @else {
+      <div class="favoritos__lista">
+        @for (favorito of favoritosOrdenados; track favorito.id) {
+          <article
+            class="favorito-card"
+            [class.favorito-card--destaque]="(destaque$ | async) === favorito.nome"
+          >
+            <button
+              type="button"
+              class="favorito-card__estrela"
+              (click)="alternarDestaque(favorito.nome)"
+              [attr.aria-pressed]="(destaque$ | async) === favorito.nome"
+              title="Destacar cidade"
+            >
+              {{ (destaque$ | async) === favorito.nome ? '★' : '☆' }}
+            </button>
+
+            <div class="favorito-card__info">
+              <h2>{{ favorito.nome }}</h2>
+              <p class="favorito-card__pais">{{ favorito.pais }}</p>
+
+              @if (favorito.carregandoClima) {
+                <p class="favorito-card__status">Consultando clima…</p>
+              } @else if (favorito.clima) {
+                <div class="favorito-card__clima">
+                  <app-icone-clima
+                    [codigo]="favorito.clima.icone"
+                    [descricao]="favorito.clima.descricao"
+                    tamanho="pequeno"
+                  ></app-icone-clima>
+                  <span class="favorito-card__temperatura">
+                    {{ favorito.clima.temperatura | number: '1.0-0' }}°
+                  </span>
+                  <span class="favorito-card__descricao">{{ favorito.clima.descricao }}</span>
+                </div>
+              } @else {
+                <p class="favorito-card__status favorito-card__status--erro">
+                  Clima indisponível agora
+                </p>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="favorito-card__remover"
+              (click)="remover(favorito)"
+              title="Remover dos favoritos"
+              aria-label="Remover dos favoritos"
+            >
+              ✕
+            </button>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

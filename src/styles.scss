@@ -1,0 +1,109 @@
+:root {
+  // Paleta
+  --cor-noite: #1b2a4a;       // base escura (textos, header)
+  --cor-noite-suave: #2e3f5c; // textos secundários sobre claro
+  --cor-papel: #f7f3e8;       // fundo principal, "papel"
+  --cor-papel-forte: #efe9d8; // fundo de cartões/seções
+  --cor-coral: #ff8a5c;       // accent quente (pôr do sol)
+  --cor-coral-escuro: #e8703f;
+  --cor-ceu: #5ec8d8;         // accent frio (céu claro)
+  --cor-sol: #ffd66b;         // amarelo sol, uso pontual
+  --cor-erro: #d6553f;
+  --cor-borda: rgba(27, 42, 74, 0.12);
+
+  // Tipografia
+  --fonte-display: 'Fraunces', Georgia, serif;
+  --fonte-corpo: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fonte-dado: 'JetBrains Mono', 'Courier New', monospace;
+
+  // Espaçamento
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+
+  // Outros
+  --raio: 14px;
+  --raio-pequeno: 8px;
+  --sombra: 0 4px 16px rgba(27, 42, 74, 0.08);
+  --sombra-forte: 0 8px 28px rgba(27, 42, 74, 0.14);
+  --transicao: 180ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cor-papel);
+  color: var(--cor-noite);
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--cor-noite);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--fonte-corpo);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--fonte-corpo);
+}
+
+a {
+  color: inherit;
+}
+
+.conteudo {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-coral);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--espaco-5);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 var(--espaco-4);
+  }
+}

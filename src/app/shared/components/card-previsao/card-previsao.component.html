@@ -1,0 +1,17 @@
+<article class="card-previsao" [class.card-previsao--hoje]="diaDaSemana === 'Hoje'">
+  <p class="card-previsao__dia">{{ diaDaSemana }}</p>
+  <p class="card-previsao__data">{{ diaEMes }}</p>
+
+  <app-icone-clima
+    [codigo]="icone"
+    [descricao]="descricao"
+    tamanho="medio"
+  ></app-icone-clima>
+
+  <p class="card-previsao__descricao">{{ descricao }}</p>
+
+  <div class="card-previsao__temperaturas">
+    <span class="card-previsao__max">{{ temperaturaMax | number: '1.0-0' }}°</span>
+    <span class="card-previsao__min">{{ temperaturaMin | number: '1.0-0' }}°</span>
+  </div>
+</article>
